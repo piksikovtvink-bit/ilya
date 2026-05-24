@@ -1,0 +1,192 @@
+/* ===== СБРОС И БАЗОВЫЕ СТИЛИ ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #ffffff;
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+body {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ===== ЗАГОЛОВКИ ===== */
+h1 {
+    text-align: center;
+    color: #fff;
+    font-size: 2.5rem;
+    margin: 30px 0 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+    animation: fadeInDown 0.8s ease;
+}
+
+h2 {
+    color: #fff;
+    text-align: center;
+    margin: 40px 0 20px;
+    font-size: 1.8rem;
+    animation: fadeIn 1s ease;
+}
+
+h3 {
+    color: #1a1a2e; /* Тёмный цвет для читаемости на белом фоне */
+    margin: 15px 0 10px;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+/* ===== ТЕКСТ ===== */
+p {
+    color: #1a1a2e; /* Тёмный текст внутри карточек */
+    margin: 10px 0;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+/* Текст вне карточек (на тёмном фоне) */
+body > p:not(:first-of-type),
+body > a {
+    color: #f0f0f0;
+}
+
+/* ===== ИЗОБРАЖЕНИЯ ===== */
+img {
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: block;
+    margin: 15px auto;
+    object-fit: cover;
+    border: 3px solid rgba(255,255,255,0.3);
+}
+
+img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+}
+
+/* ===== КАРТОЧКИ ===== */
+div[style*="display: flex"] {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+    margin: 25px 0;
+}
+
+div[style*="display: flex"] > div {
+    background: #ffffff; /* Белый фон карточек */
+    border-radius: 20px;
+    padding: 25px 20px;
+    flex: 1 1 280px;
+    max-width: 320px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeInUp 0.6s ease both;
+}
+
+div[style*="display: flex"] > div:nth-child(1) { animation-delay: 0.1s; }
+div[style*="display: flex"] > div:nth-child(2) { animation-delay: 0.2s; }
+div[style*="display: flex"] > div:nth-child(3) { animation-delay: 0.3s; }
+
+div[style*="display: flex"] > div:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+/* ===== ССЫЛКИ ===== */
+a {
+    display: inline-block;
+    margin: 12px 5px 5px;
+    padding: 12px 24px;
+    background: linear-gradient(45deg, #e94560, #ff6b6b);
+    color: #ffffff !important; /* Всегда белый текст на кнопках */
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
+    border: none;
+}
+
+a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(233, 69, 96, 0.7);
+    background: linear-gradient(45deg, #ff6b6b, #e94560);
+}
+
+a:active {
+    transform: translateY(-1px);
+}
+
+/* ===== ФОТО ПРОФИЛЯ ===== */
+body > img:first-of-type {
+    border: 5px solid #fff;
+    margin: 25px auto;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+
+/* ===== АНИМАЦИИ ===== */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 768px) {
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.5rem; }
+    
+    div[style*="display: flex"] > div {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+    
+    img {
+        width: 100% !important;
+        max-width: 280px;
+    }
+    
+    body {
+        padding: 15px;
+    }
+}
+
+/* ===== ДОП. ТЕКСТ НА ТЁМНОМ ФОНЕ ===== */
+body > p {
+    text-align: center;
+    background: rgba(255,255,255,0.1);
+    padding: 12px 20px;
+    border-radius: 12px;
+    margin: 10px auto;
+    max-width: 650px;
+    color: #f5f5f5 !important; /* Светлый текст на тёмном фоне */
+}
+
+/* Исключение: текст внутри белых карточек остаётся тёмным */
+div[style*="display: flex"] > div p {
+    color: #1a1a2e !important;
+    background: transparent;
+    padding: 5px 0;
+}
